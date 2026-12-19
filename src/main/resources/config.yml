@@ -1,0 +1,100 @@
+# Lobi dünyasının adı
+world: Lobi
+
+# Oyuncunun doğacağı yer
+spawn:
+  x: 371.452
+  y: -10.0
+  z: 103.567
+  yaw: 0.0
+  pitch: 0.0
+
+# Bu dünyalardaki oyuncular lobiye ışınlanmaz
+no-lobby-worlds:
+  - pvp
+
+world-spawns:
+  pvp:
+    x: 0.468
+    y: 125.0
+    z: 0.489
+    yaw: 0.0
+    pitch: 0.0
+
+auth:
+  login-timeout-seconds: 60
+  min-password-length: 4
+
+# Sunucuda zaman geçirdikçe yavaşça coin kazanma sistemi
+coins:
+  # Kaç saniyede bir coin verilsin? (300 = 5 dakika, yavaş ve dengeli)
+  interval-seconds: 300
+  # Her aralıkta kaç coin verilsin?
+  amount-per-interval: 1
+  # false: Sunucuda hangi dünyada olursa olsun zamanla coin kazanır
+  # true: Sadece lobi dünyasında dururken kazanır
+  only-in-lobby: false
+  # Oyuncuya coin kazandığında bildirim gitsin mi?
+  notify-player: true
+  notify-message: "&6+&e%amount% Coin &7kazandın! &8(Toplam: &e%coins%&8)"
+
+# Sadece lobi dünyasında gösterilen scoreboard
+scoreboard:
+  title: "&6&lLOBİ"
+  update-ticks: 20
+  lines:
+    - "&7&m-------------------"
+    - "&fOyuncu: &e%player%"
+    - " "
+    - "&fCoin: &e%coin%"
+    - "&fLobide: &a%online%"
+    - "&fSunucuda: &a%total%"
+    - "&fPing: &b%ping%ms"
+    - "  "
+    - "&eplay.sunucuadi.com"
+
+# Kozmetik menüsü (/kozmetik) ayarları
+kozmetik:
+  only-in-lobby: true
+  blocked-message: "&cKozmetik menüsü sadece lobi dünyasında kullanılabilir!"
+
+# Bloklardan (BlockDisplay) yapılmış Kozmetik Kasası (/kozmetik sandik)
+crate:
+  # 1 kasa açmanın coin fiyatı
+  cost: 50
+  # Çıkan kozmetik oyuncuda zaten varsa iade edilecek coin
+  duplicate-refund: 15
+  # Nadirlik ihtimalleri (toplamı 100 olmak zorunda değil, ağırlıklı seçilir)
+  chances:
+    common: 50     # Sıradan (tier 0)
+    rare: 28       # Nadir (tier 1)
+    epic: 14       # Epik (tier 2)
+    legendary: 6   # Efsanevi (tier 3)
+    mythic: 2      # Mitik (tier 4)
+  hologram-height: 1.85
+  hologram:
+    - "&6&lKOZMETİK KASASI"
+    - "&7Sağ tıkla ve rastgele kozmetik aç!"
+    - "&eFiyat: &6%cost% Coin"
+  messages:
+    not-enough: "&cYeterli coinin yok! Gereken: &e%cost% &7(Sende: &e%coins%&7)"
+    won: "&aTebrikler! &f%name% &7(%tier%&7) &akazandın!"
+    duplicate: "&eZaten sende vardı: &f%name%&e! &6+%refund% Coin &eiade edildi."
+    opening: "&eKasa açılıyor..."
+    no-cosmetics: "&cKozmetik eklentisi bulunamadı veya kozmetik listesi boş!"
+    need-login: "&cÖnce giriş yapmalısın!"
+
+# PvP NPC'si (bloklardan model)
+npc:
+  command: "mv tp %player% pvp"
+  run-as-console: true
+  target-world: pvp
+  message: "&aPvP dünyasına ışınlanıyorsun..."
+  look-range: 8.0
+  animate-range: 32.0
+  orbs: true
+  hologram-height: 2.75
+  hologram:
+    - "&c&lskillpvp"
+    - "&7Sağ tıkla ve savaşa katıl!"
+    - "&e%pvp_online% &7oyuncu savaşta"
